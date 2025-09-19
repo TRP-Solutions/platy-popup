@@ -1,0 +1,83 @@
+:root {
+	--platy-popup-background: white;
+	--platy-popup-border-color: grey;
+	--platy-popup-border-width: 1px;
+	--platy-popup-pointer-size: .5rem;
+	--platy-popup-pointer-offset: ;
+	--platy-popup-pointer-position: 50%;
+}
+
+platy-popup {
+	display: block;
+	position: absolute;
+	box-sizing: border-box;
+	border: var(--platy-popup-border-width) solid var(--platy-popup-border-color);
+	background: var(--platy-popup-background);
+	min-height: calc(1rem + 2 * var(--platy-popup-border-width));
+	min-width: calc(5rem + 2 * var(--platy-popup-border-width));
+	padding: .5rem;
+}
+
+platy-popup::before {
+	position: absolute;
+	box-sizing: border-box;
+	content: "";
+}
+
+platy-popup[data-platy-popup=above]::before,
+platy-popup[data-platy-popup=below]::before {
+	left: var(--platy-popup-pointer-position);
+	margin-left: calc(-1 * var(--platy-popup-pointer-size));
+	border-left: var(--platy-popup-pointer-size) solid transparent;
+	border-right: var(--platy-popup-pointer-size) solid transparent;
+}
+
+platy-popup[data-platy-popup=above]::before  {
+	bottom: calc(-1 * (var(--platy-popup-pointer-size) + var(--platy-popup-border-width)));
+	border-top: var(--platy-popup-pointer-size) solid var(--platy-popup-border-color);
+}
+
+platy-popup[data-platy-popup=below]::before {
+	top: calc(-1 * (var(--platy-popup-pointer-size) + var(--platy-popup-border-width)));
+	border-bottom: var(--platy-popup-pointer-size) solid var(--platy-popup-border-color);
+}
+
+platy-popup[data-platy-popup=left]::before,
+platy-popup[data-platy-popup=right]::before {
+	top: var(--platy-popup-pointer-position);
+	margin-top: calc(-1 * (var(--platy-popup-pointer-size)));
+	border-top: var(--platy-popup-pointer-size) solid transparent;
+	border-bottom: var(--platy-popup-pointer-size) solid transparent;
+}
+
+platy-popup[data-platy-popup=right]::before {
+	left: calc(-1 * (var(--platy-popup-pointer-size) + var(--platy-popup-border-width)));
+	border-right: var(--platy-popup-pointer-size) solid var(--platy-popup-border-color);
+}
+
+platy-popup[data-platy-popup=left]::before {
+	right: calc(-1 * (var(--platy-popup-pointer-size) + var(--platy-popup-border-width)));
+	border-left: var(--platy-popup-pointer-size) solid var(--platy-popup-border-color);
+}
+
+platy-popup[data-platy-popup-loading]::after {
+	display: block;
+	box-sizing: border-box;
+	content : "";
+	margin: auto;
+	width: 4rem;
+	height: 4rem;
+	border: 5px solid #000;
+	border-bottom-color: transparent;
+	border-radius: 50%;
+	animation: platy-popup-rotation 3s linear infinite;
+}
+
+@keyframes platy-popup-rotation {
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+} 
