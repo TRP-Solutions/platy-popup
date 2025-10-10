@@ -38,6 +38,21 @@ input {
 	margin: 0px;
 	padding: 0px;
 }
+
+.scrollable {
+	height: 300px;
+	width: 800px;
+	overflow: scroll;
+	border: 1px solid black;
+	padding: .5rem 1rem;
+	position: relative;
+}
+
+.scrollable .spacing {
+	margin: 1rem 0rem;
+	border: 1px dashed #888;
+	height: 500px;
+}
 CSS);
 $doc->javascript(
 	'../lib/PlatyPopup.js',
@@ -99,5 +114,10 @@ $popup->labelled_input('Popup with input');
 $div = $doc->el('div',['class'=>'code']);
 $div->el('p')->te('Event Handlers');
 $div->el('pre')->te($js);
+
+$div = $doc->el('div',['class'=>'scrollable']);
+$div->button('Popup',onclick:"PlatyPopup.open(this, {template:'popup_template_1'});");
+$div->el('div',['class'=>'spacing']);
+$div->button('Popup',onclick:"PlatyPopup.open(this, {template:'popup_template_1'});");
 
 echo $doc;
