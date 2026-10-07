@@ -1,11 +1,11 @@
 <?php
 /*
 PlatyPopup is licensed under the Apache License 2.0 license
-https://github.com/TRP-Solutions/platy-popup/blob/main/LICENSE.txt
+https://github.com/trp-solutions/PlatyPopup/blob/main/LICENSE
 */
 declare(strict_types=1);
 
-require_once "autoload.php";
+require_once "include.php";
 
 \TRP\HealDocument\HealDocument::register_plugin('\TRP\MintMarkup\MintMarkup');
 \TRP\HealDocument\HealDocument::register_plugin('\TRP\PlatyPopup\PlatyPopup');
@@ -56,8 +56,8 @@ input {
 CSS);
 $doc->javascript(
 	'../lib/PlatyPopup.js',
-	'../../tiny-template/TinyTemplate.js',
-	'../../ufo-ajax/lib/ufo.js',
+	'../../TinyTemplate/lib/TinyTemplate.js',
+	'../../UfoAjax/lib/ufo.js',
 );
 $js = <<<JS
 function popup_closed(){

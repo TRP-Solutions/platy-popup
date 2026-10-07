@@ -1,7 +1,7 @@
 <?php
 /*
 PlatyPopup is licensed under the Apache License 2.0 license
-https://github.com/TRP-Solutions/platy-popup/blob/main/LICENSE.txt
+https://github.com/trp-solutions/PlatyPopup/blob/main/LICENSE
 */
 declare(strict_types=1);
 namespace TRP\PlatyPopup;
